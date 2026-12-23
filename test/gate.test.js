@@ -58,6 +58,7 @@ test('delegation through the gate narrows, and only where depth allows it', asyn
   const t = setup(); t.store.grant('lead', { tools: ['bb_*'], depth: 1, maxCalls: 5 });
   const lead = await t.open('lead');
   assert.ok((await lead.call('warrant_delegate', { subject: 'x', tools: ['*'] })).refused);
+  assert.equal(t.store.events().at(-1).code, 'WIDENS', 'the refused delegation is on the ledger');
   assert.ok(!(await lead.call('warrant_delegate', { subject: 'helper', tools: ['bb_list'] })).refused); await lead.close();
   const helper = await t.open('helper');
   assert.ok(!(await helper.tools()).includes('warrant_delegate'));
