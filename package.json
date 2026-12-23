@@ -1,0 +1,20 @@
+{
+  "name": "warrant-gate",
+  "version": "0.1.0",
+  "description": "Signed, narrowing permissions for teams of AI agents. Wraps any MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ojaswee Upadhyay",
+  "repository": { "type": "git", "url": "git+https://github.com/Ojas2095/warrant.git" },
+  "bin": { "warrant": "bin/warrant.js" },
+  "exports": { ".": "./src/index.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node demo/run.js",
+    "bench": "node demo/bench.js"
+  },
+  "devDependencies": { "@iqidis/blackboard-mcp": "0.2.4" },
+  "keywords": ["mcp", "ai-agents", "delegation", "authorization", "audit", "multi-agent"]
+}
