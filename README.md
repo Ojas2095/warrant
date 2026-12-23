@@ -30,7 +30,7 @@ Needs Node.js 20 or newer. Warrant has no runtime dependencies.
 ```bash
 git clone https://github.com/Ojas2095/warrant && cd warrant
 npm install
-npm run demo
+npm run demo              # add "-- --step" to go one move at a time with Enter
 npm test
 ```
 
@@ -87,7 +87,7 @@ A child warrant can keep or tighten each of these. It can never loosen one.
 
 1. Each agent has its own Ed25519 key. A warrant names an agent's key and is signed by whoever granted it, so every warrant traces back to your root key.
 2. On each call the gate checks every signature, expiry, revocation and limit in the chain. It refuses the call if anything fails, including the check itself.
-3. The decision is signed by the agent's key and added to the ledger **before** the call runs. Each record contains the hash of the one before it.
+3. The decision is signed by the agent's key and added to the ledger **before** the call runs. Refused delegations are recorded too. Each record contains the hash of the one before it.
 4. Checking and recording happen under one lock, so agents in separate processes can't overspend a shared budget.
 
 On a Linux cloud machine a check four levels deep took a median of 1.6 ms with 10 records in the ledger and 2.7 ms with 1,000. Run `npm run bench` for yours.
