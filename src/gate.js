@@ -39,7 +39,8 @@ export function runGate({ store, agent, command, args, input = process.stdin, ou
       return reply(id, `Granted. Start the sub-agent's server with: warrant gate --agent ${child_.subject} -- <server command>`);
     } catch (err) {
       if (!(err instanceof WarrantError)) throw err;
-      return reply(id, `Refused (${err.code}): ${err.message}`, true);
+      store.recordRefusal(bundle, name, input_, err);
+      return reply(id, `Refused by Warrant (${err.code}): ${err.message}`, true);
     }
   };
 

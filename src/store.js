@@ -126,6 +126,14 @@ export class Store {
     });
   }
 
+  // A refused delegation never reaches authorise(), so it is recorded here.
+  recordRefusal(bundle, tool, args, error) {
+    return this.locked(() => this.#append(this.events(), {
+      type: 'call', agent: bundle.subject, path: bundle.chain.map((w) => w.body.id), tool,
+      argsHash: sha256(canonical(args ?? {})), allowed: false, code: error.code, reason: error.message,
+    }, bundle.privateKey));
+  }
+
   // Re-checks every hash, link, signature and grant from scratch.
   audit() {
     const problems = [];
